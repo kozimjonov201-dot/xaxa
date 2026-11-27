@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVTOELITE.UZ — Premium Avtomobil Savdo Platformasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            obsidian: '#080808',
+            charcoal: '#121212',
+            graphite: '#1A1A1A',
+            gold: {
+              300: '#F3E5AB',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59020',
+              700: '#8C6D14',
+            }
+          },
+          boxShadow: {
+            'gold': '0 10px 30px -10px rgba(212, 175, 55, 0.25)',
+            'gold-lg': '0 20px 45px -12px rgba(212, 175, 55, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080808;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0D0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A2A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Luxury Gold Gradient Text & Shimmer */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8218 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B59020 100%);
+    }
+    .bg-gold-gradient:hover {
+      background: linear-gradient(135deg, #F3E5AB 0%, #E5C158 55%, #D4AF37 100%);
+    }
+
+    /* Card Hover Physics */
+    .car-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .car-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.18);
+    }
+    .car-card:hover .car-img {
+      transform: scale(1.06);
+    }
+    .car-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    .glass-panel {
+      background: rgba(20, 20, 20, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Fade Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Form Inputs */
+    input, select, textarea {
+      color-scheme: dark;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-black">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-[100] flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gold-gradient flex items-center justify-center text-black shadow-gold group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-crown text-xl"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl tracking-wider text-white block leading-none">
+              AVTO<span class="text-gold-400">ELITE</span>.UZ
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block mt-1">Luxury Auto Salon</span>
+          </div>
+        </button>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 bg-white/[0.03] p-1.5 rounded-full border border-white/10">
+          <button onclick="navigate('home')" id="nav-home" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all">
+            Bosh sahifa
+          </button>
+          <button onclick="navigate('catalog')" id="nav-catalog" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all">
+            Katalog
+          </button>
+          <button onclick="navigate('cabinet', 'favorites')" id="nav-favorites" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2">
+            Sevimlilar
+            <span id="nav-fav-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-gold-500/20 text-gold-400">0</span>
+          </button>
+          <button onclick="navigate('admin')" id="nav-admin" class="nav-link px-5 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-gold-400">
+            <i class="fa-solid fa-shield-halved text-xs"></i> Admin Panel
+          </button>
+        </nav>
+
+        <!-- Right Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Quick Search Button -->
+          <button onclick="navigate('catalog'); setTimeout(() => document.getElementById('catalog-search')?.focus(), 100)"
+                  title="Qidiruv"
+                  class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="navigate('cart')"
+                  title="Savat"
+                  class="relative w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-gold-400 transition">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold-500 text-black text-[11px] font-extrabold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- User Profile / Auth Button -->
+          <button onclick="navigate('cabinet')" id="header-user-btn"
+                  class="flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full bg-white/5 hover:bg-gold-500/15 border border-white/10 hover:border-gold-500/40 transition text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-gold-gradient text-black flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <span id="header-user-name" class="hidden sm:inline max-w-[110px] truncate text-zinc-200">Kirish</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200">
+            <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-charcoal/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+      <button onclick="navigate('home'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-house text-gold-400 w-5"></i> Bosh sahifa
+      </button>
+      <button onclick="navigate('catalog'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-car text-gold-400 w-5"></i> Mashinalar katalogi
+      </button>
+      <button onclick="navigate('cart'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 flex items-center justify-between text-sm font-medium">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping text-gold-400 w-5"></i> Savat</span>
+        <span id="mobile-cart-count" class="px-2 py-0.5 rounded-full bg-gold-500 text-black text-xs font-bold">0</span>
+      </button>
+      <button onclick="navigate('cabinet'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-user-circle text-gold-400 w-5"></i> Shaxsiy kabinet
+      </button>
+      <button onclick="navigate('admin'); toggleMobileMenu(false)" class="w-full text-left px-4 py-3 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center gap-3 text-sm font-semibold text-gold-400">
+        <i class="fa-solid fa-shield-halved w-5"></i> Admin Panel
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Viewport -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- Modal Container (Car Details, Payment Simulation, Admin Car Form) -->
+  <div id="modal-backdrop" class="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modal-content" class="relative w-full max-w-4xl bg-charcoal border border-gold-500/25 rounded-2xl shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <!-- Dynamic modal content injected here -->
+    </div>
+  </div>
+
+  <!-- Luxury Footer -->
+  <footer class="bg-charcoal border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center text-black">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <span class="font-display font-bold text-xl tracking-wider text-white">AVTO<span class="text-gold-400">ELITE</span>.UZ</span>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+            O‘zbekistondagi eng nufuzli premium va zamonaviy avtomobillar savdo markazi. Kafolatlangan sifat, shaffof narxlar va tezkor rasmiylashtirish.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#telegram" onclick="showToast('Telegram kanalimiz: @avtoelite_uz', 'info'); return false;" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#instagram" onclick="showToast('Instagram sahifamiz: @avtoelite.uz', 'info'); return false;" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#youtube" onclick="showToast('YouTube kanalimiz: AvtoElite TV', 'info'); return false;" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Bo‘limlar</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><button onclick="navigate('home')" class="hover:text-gold-400 transition">Bosh sahifa</button></li>
+            <li><button onclick="navigate('catalog')" class="hover:text-gold-400 transition">Barcha avtomobillar</button></li>
+            <li><button onclick="navigate('cart')" class="hover:text-gold-400 transition">Xarid savati</button></li>
+            <li><button onclick="navigate('cabinet')" class="hover:text-gold-400 transition">Shaxsiy kabinet</button></li>
+            <li><button onclick="navigate('admin')" class="hover:text-gold-400 transition">Admin boshqaruv paneli</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Ommabop Markalar</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><button onclick="filterByBrandFromHome('Chevrolet')" class="hover:text-gold-400 transition">Chevrolet Uzbekistan</button></li>
+            <li><button onclick="filterByBrandFromHome('BYD')" class="hover:text-gold-400 transition">BYD Electric & Hybrid</button></li>
+            <li><button onclick="filterByBrandFromHome('Mercedes-Benz')" class="hover:text-gold-400 transition">Mercedes-Benz</button></li>
+            <li><button onclick="filterByBrandFromHome('BMW')" class="hover:text-gold-400 transition">BMW M-Series</button></li>
+            <li><button onclick="filterByBrandFromHome('Toyota')" class="hover:text-gold-400 transition">Toyota & Land Cruiser</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Aloqa & To‘lov</h4>
+          <ul class="space-y-3 text-sm text-zinc-400">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+              <span>Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-gold-400"></i>
+              <span>+998 (71) 200-88-99</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-clock text-gold-400"></i>
+              <span>Har kuni: 09:00 — 21:00</span>
+            </li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded bg-[#00CCCC]/15 border border-[#00CCCC]/30 text-[#00E5E5] text-xs font-bold">Payme</span>
+            <span class="px-2.5 py-1 rounded bg-[#0073FF]/15 border border-[#0073FF]/30 text-[#4DA3FF] text-xs font-bold">CLICK</span>
+            <span class="px-2.5 py-1 rounded bg-[#7000FF]/15 border border-[#7000FF]/30 text-[#B366FF] text-xs font-bold">Uzum Bank</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+        <p>© 2026 AVTOELITE.UZ. Barcha huquqlar himoyalangan.</p>
+        <p>Valyuta: O‘zbekiston so‘mi (UZS) • Rasmiy kafolatlangan avtosalon</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================================
+       1. INITIAL SEED DATA & STATE MANAGEMENT (LOCALSTORAGE PERSISTENCE)
+       ============================================================================ */
+    const STORAGE_KEYS = {
+      CARS: 'avtoelite_cars_v1',
+      USERS: 'avtoelite_users_v1',
+      CURRENT_USER: 'avtoelite_current_user_v1',
+      CART: 'avtoelite_cart_v1',
+      ORDERS: 'avtoelite_orders_v1',
+    };
+
+    const INITIAL_CARS = [
+      {
+        id: 'car-1',
+        brand: 'Chevrolet',
+        model: 'Malibu 2 Turbo Premier',
+        year: 2024,
+        mileage: 0,
+        price: 419000000,
+        fuel: 'Benzin',
+        transmission: 'Avtomat (9-pog‘onali)',
+        engine: '2.0L Turbo (253 ot kuchi)',
+        color: 'Qora marvarid (Black Meet Kettle)',
+        bodyType: 'Sedan',
+        condition: 'Yangi (Avtosalon)',
+        badge: 'Yangi',
+        popular: true,
+        isNewArrival: true,
+        seller: {
+          name: 'AvtoElite Rasmiy Dilerlik Markazi',
+          city: 'Toshkent sh., Sergeli avtobozori hududi',
+          phone: '+998 90 123-45-67',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'To‘liq komplektatsiyadagi Chevrolet Malibu 2 Turbo Premier. Panoramik tom, Bose premium audio tizimi, o‘rindiqlarni isitish va sovutish funksiyalari bilan jihozlangan.'
+      },
+      {
+        id: 'car-2',
+        brand: 'BYD',
+        model: 'Song Plus Champion DM-i',
+        year: 2025,
+        mileage: 0,
+        price: 388000000,
+        fuel: 'Gibrid (Plug-in)',
+        transmission: 'E-CVT Avtomat',
+        engine: '1.5L DM-i + Elektromotor (110 km EV)',
+        color: 'Oq metallik',
+        bodyType: 'Krossover (SUV)',
+        condition: 'Yangi (0 km)',
+        badge: 'Top Sotuv',
+        popular: true,
+        isNewArrival: true,
+        seller: {
+          name: 'BYD Toshkent Flagship Salon',
+          city: 'Toshkent sh., Yunusobod tumani',
+          phone: '+998 93 555-77-88',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'O‘zbekistondagi eng ommabop gibrid krossover. Bir zaryad va to‘la bak bilan 1150 km gacha masofa bosib o‘tadi. 15.6 dyuymli aylanuvchi ekran va 360° kamera.'
+      },
+      {
+        id: 'car-3',
+        brand: 'Mercedes-Benz',
+        model: 'G63 AMG Magno',
+        year: 2024,
+        mileage: 4200,
+        price: 3150000000,
+        fuel: 'Benzin',
+        transmission: 'AMG SPEEDSHIFT 9G',
+        engine: '4.0L V8 Biturbo (585 ot kuchi)',
+        color: 'Matte Qora (Obsidian Black)',
+        bodyType: 'Yo‘ltanlamas (SUV)',
+        condition: 'Ideal holatda',
+        badge: 'Eksklyuziv',
+        popular: true,
+        isNewArrival: false,
+        seller: {
+          name: 'Elite Motors Tashkent',
+          city: 'Toshkent sh., Mirzo Ulug‘bek tumani',
+          phone: '+998 99 888-00-01',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'Afsonaviy Mercedes-AMG G63. Qizil Nappa charm salon, Burmester 3D akustika, karbon bezaklar va Night Package to‘plami.'
+      },
+      {
+        id: 'car-4',
+        brand: 'BMW',
+        model: 'M5 Competition xDrive',
+        year: 2023,
+        mileage: 14500,
+        price: 1680000000,
+        fuel: 'Benzin',
+        transmission: 'M Steptronic 8-pog‘onali',
+        engine: '4.4L V8 TwinPower Turbo (625 ot kuchi)',
+        color: 'To‘q ko‘k (Tanzanite Blue)',
+        bodyType: 'Sport Sedan',
+        condition: 'Kafolatlangan',
+        badge: 'Premium',
+        popular: true,
+        isNewArrival: false,
+        seller: {
+          name: 'Bavaria Auto Club UZ',
+          city: 'Toshkent sh., Chilonzor tumani',
+          phone: '+998 90 999-11-22',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: '0 dan 100 km/soatgacha 3.3 soniyada tezlanuvchi haqiqiy sport sedani. Karbon tom, M-sport egzoz tizimi va lazer faralar.'
+      },
+      {
+        id: 'car-5',
+        brand: 'Chevrolet',
+        model: 'Tahoe RST 5.3L V8',
+        year: 2024,
+        mileage: 0,
+        price: 1120000000,
+        fuel: 'Benzin',
+        transmission: 'Avtomat (10-pog‘onali)',
+        engine: '5.3L EcoTec3 V8 (355 ot kuchi)',
+        color: 'Qora',
+        bodyType: 'Katta Yo‘ltanlamas',
+        condition: 'Yangi (Avtosalon)',
+        badge: 'Yangi',
+        popular: false,
+        isNewArrival: true,
+        seller: {
+          name: 'UzAuto Premium Salon',
+          city: 'Toshkent sh., Rohat aylanmasi',
+          phone: '+998 71 205-11-11',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: '7 o‘rindiqli hashamatli oilaviy yo‘ltanlamas. Magnetic Ride Control pnevmatik osma tizimi va orqa yo‘lovchilar uchun alohida monitorlar.'
+      },
+      {
+        id: 'car-6',
+        brand: 'Kia',
+        model: 'K5 GT-Line 2.5 GDI',
+        year: 2024,
+        mileage: 3800,
+        price: 445000000,
+        fuel: 'Benzin',
+        transmission: 'Avtomat (8-pog‘onali)',
+        engine: '2.5L GDI (194 ot kuchi)',
+        color: 'Kulrang (Steel Gray)',
+        bodyType: 'Fastback Sedan',
+        condition: 'A’lo holatda',
+        badge: 'Top',
+        popular: true,
+        isNewArrival: false,
+        seller: {
+          name: 'Kia Motors Sergeli',
+          city: 'Toshkent sh., Sergeli tumani',
+          phone: '+998 97 444-33-22',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'Zamonaviy dizayn va yuqori qulaylik uyg‘unligi. Head-Up displey, ko‘rinmas hududlar nazorati va adaptiv kruiz-kontrol.'
+      },
+      {
+        id: 'car-7',
+        brand: 'Hyundai',
+        model: 'Santa Fe Calligraphy 2025',
+        year: 2025,
+        mileage: 0,
+        price: 685000000,
+        fuel: 'Benzin',
+        transmission: '8DCT Robot',
+        engine: '2.5L Turbo (281 ot kuchi)',
+        color: 'Oltin-bronza',
+        bodyType: 'Krossover (SUV)',
+        condition: 'Yangi (0 km)',
+        badge: 'Yangi',
+        popular: false,
+        isNewArrival: true,
+        seller: {
+          name: 'Hyundai Auto Asia',
+          city: 'Toshkent sh., Yakkasaroy tumani',
+          phone: '+998 71 200-07-00',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'Yangi avlod Hyundai Santa Fe Calligraphy. Ikki tomonlama simsiz quvvatlash, Nappa charm o‘rindiqlar va HTRAC to‘liq uzatma.'
+      },
+      {
+        id: 'car-8',
+        brand: 'Toyota',
+        model: 'Land Cruiser 300 GR Sport',
+        year: 2024,
+        mileage: 6100,
+        price: 1790000000,
+        fuel: 'Benzin',
+        transmission: 'Avtomat (10-pog‘onali)',
+        engine: '3.5L V6 Twin-Turbo (415 ot kuchi)',
+        color: 'Oq marvarid',
+        bodyType: 'Yo‘ltanlamas (SUV)',
+        condition: 'Ideal holatda',
+        badge: 'Ishonchli',
+        popular: true,
+        isNewArrival: false,
+        seller: {
+          name: 'Toyota Center Tashkent',
+          city: 'Toshkent sh., Shayxontohur tumani',
+          phone: '+998 90 321-00-99',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'Har qanday yo‘l sharoitiga moslashuvchi afsonaviy Land Cruiser 300 GR Sport. E-KDSS tizimi, JBL 14 dinamikli audio va sovutkich.'
+      },
+      {
+        id: 'car-9',
+        brand: 'BYD',
+        model: 'Han EV Flagship 715km',
+        year: 2024,
+        mileage: 1200,
+        price: 535000000,
+        fuel: 'Elektromobil',
+        transmission: 'Reduktor (1-pog‘onali)',
+        engine: 'Elektromotor 245 ot kuchi (Blade Battery)',
+        color: 'Qora',
+        bodyType: 'Biznes Sedan',
+        condition: 'Yangi kabi',
+        badge: 'Elektro',
+        popular: false,
+        isNewArrival: true,
+        seller: {
+          name: 'Green Auto Uzbekistan',
+          city: 'Samarqand / Toshkent yetkazib berish',
+          phone: '+998 91 777-88-99',
+          verified: true
+        },
+        images: [
+          'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85',
+          'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85'
+        ],
+        description: 'Premium klassdagi to‘liq elektromobil. 0-100 km/soat 3.9 soniya, Dynaudio akustika va xavfsiz Blade Batareya texnologiyasi.'
+      }
+    ];
+
+    const INITIAL_USERS = [
+      {
+        id: 'user-admin',
+        name: 'Alisher Karimov (Admin)',
+        email: 'admin@avtoelite.uz',
+        phone: '+998 90 100-00-01',
+        password: 'admin',
+        role: 'admin',
+        address: 'Toshkent sh., Mirzo Ulug‘bek tumani',
+        favorites: ['car-3', 'car-1'],
+        blocked: false
+      },
+      {
+        id: 'user-demo',
+        name: 'Sardor Rahimov',
+        email: 'sardor@mail.uz',
+        phone: '+998 93 456-78-90',
+        password: '123456',
+        role: 'user',
+        address: 'Toshkent sh., Chilonzor 9-kvartal',
+        favorites: ['car-2'],
+        blocked: false
+      }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        id: 'ORD-84920',
+        userId: 'user-demo',
+        customerName: 'Sardor Rahimov',
+        phone: '+998 93 456-78-90',
+        deliveryType: 'delivery',
+        address: 'Toshkent sh., Chilonzor 9-kvartal, 14-uy',
+        paymentMethod: 'Payme',
+        items: [
+          {
+            id: 'car-2',
+            brand: 'BYD',
+            model: 'Song Plus Champion DM-i',
+            year: 2025,
+            price: 388000000,
+            image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80'
+          }
+        ],
+        total: 388000000,
+        status: 'Tasdiqlangan',
+        createdAt: '2026-11-24 14:30'
+      }
+    ];
+
+    // Application State
+    let state = {
+      route: 'home',
+      cabinetTab: 'favorites',
+      adminTab: 'cars',
+      cars: [],
+      users: [],
+      currentUser: null,
+      cart: [],
+      orders: [],
+      promoDiscount: 0,
+      promoCodeApplied: '',
+      filters: {
+        search: '',
+        brand: 'Barchasi',
+        fuel: 'Barchasi',
+        maxPrice: '',
+        minYear: '',
+        sort: 'default'
+      },
+      uploadedCarImages: [] // For Admin form file uploads
+    };
+
+    // Load or Seed Data from localStorage
+    function initStorage() {
+      const savedCars = localStorage.getItem(STORAGE_KEYS.CARS);
+      const savedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+      const savedCurrentUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+      const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+      const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+
+      state.cars = savedCars ? JSON.parse(savedCars) : INITIAL_CARS;
+      state.users = savedUsers ? JSON.parse(savedUsers) : INITIAL_USERS;
+      state.currentUser = savedCurrentUser ? JSON.parse(savedCurrentUser) : null;
+      state.cart = savedCart ? JSON.parse(savedCart) : [];
+      state.orders = savedOrders ? JSON.parse(savedOrders) : INITIAL_ORDERS;
+
+      if (!savedCars) localStorage.setItem(STORAGE_KEYS.CARS, JSON.stringify(state.cars));
+      if (!savedUsers) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+      if (!savedOrders) localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+    }
+
+    function saveCars() {
+      localStorage.setItem(STORAGE_KEYS.CARS, JSON.stringify(state.cars));
+    }
+    function saveUsers() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+      if (state.currentUser) {
+        const updated = state.users.find(u => u.id === state.currentUser.id);
+        if (updated) {
+          state.currentUser = updated;
+          localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(state.currentUser));
+        }
+      }
+    }
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      updateHeaderBadges();
+    }
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+    }
+
+    /* ============================================================================
+       2. UTILITY FUNCTIONS (UZS FORMATTER, TOASTS, FAVORITES, CART)
+       ============================================================================ */
+    function formatUZS(amount) {
+      if (amount === null || amount === undefined) return "0 so'm";
+      return Number(amount).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+    }
+
+    function formatNumber(num) {
+      return Number(num).toLocaleString('ru-RU').replace(/,/g, ' ');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const id = 'toast-' + Date.now();
+      const colors = {
+        success: 'border-gold-500/60 bg-charcoal text-white',
+        error: 'border-red-500/60 bg-charcoal text-white',
+        info: 'border-sky-500/60 bg-charcoal text-white'
+      };
+      const icons = {
+        success: '<i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>',
+        error: '<i class="fa-solid fa-circle-exclamation text-red-400 text-lg"></i>',
+        info: '<i class="fa-solid fa-circle-info text-sky-400 text-lg"></i>'
+      };
+
+      const el = document.createElement('div');
+      el.id = id;
+      el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl border shadow-2xl backdrop-blur-xl animate-fade-up ${colors[type] || colors.success}`;
+      el.innerHTML = `
+        ${icons[type] || icons.success}
+        <p class="text-sm font-medium flex-1">${message}</p>
+        <button onclick="document.getElementById('${id}')?.remove()" class="text-zinc-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'all 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function isFavorite(carId) {
+      if (state.currentUser) {
+        return (state.currentUser.favorites || []).includes(carId);
+      }
+      const guestFavs = JSON.parse(localStorage.getItem('avtoelite_guest_favs') || '[]');
+      return guestFavs.includes(carId);
+    }
+
+    function toggleFavorite(carId, event) {
+      if (event) event.stopPropagation();
+      if (state.currentUser) {
+        const favs = state.currentUser.favorites || [];
+        const idx = favs.indexOf(carId);
+        if (idx > -1) {
+          favs.splice(idx, 1);
+          showToast("Sevimlilardan olib tashlandi", "info");
+        } else {
+          favs.push(carId);
+          showToast("Sevimlilar ro‘yxatiga qo‘shildi!", "success");
+        }
+        state.currentUser.favorites = favs;
+        saveUsers();
+      } else {
+        const guestFavs = JSON.parse(localStorage.getItem('avtoelite_guest_favs') || '[]');
+        const idx = guestFavs.indexOf(carId);
+        if (idx > -1) {
+          guestFavs.splice(idx, 1);
+          showToast("Sevimlilardan olib tashlandi", "info");
+        } else {
+          guestFavs.push(carId);
+          showToast("Sevimlilarga saqlandi!", "success");
+        }
+        localStorage.setItem('avtoelite_guest_favs', JSON.stringify(guestFavs));
+      }
+      updateHeaderBadges();
+      renderApp();
+    }
+
+    function getFavoritesList() {
+      if (state.currentUser) return state.currentUser.favorites || [];
+      return JSON.parse(localStorage.getItem('avtoelite_guest_favs') || '[]');
+    }
+
+    function addToCart(carId, event) {
+      if (event) event.stopPropagation();
+      const car = state.cars.find(c => c.id === carId);
+      if (!car) return;
+
+      if (state.cart.includes(carId)) {
+        showToast(`${car.brand} ${car.model} allaqachon savatda mavjud`, 'info');
+        return;
+      }
+      state.cart.push(carId);
+      saveCart();
+      showToast(`${car.brand} ${car.model} savatga qo‘shildi!`, 'success');
+      if (state.route === 'cart') renderApp();
+    }
+
+    function buyNow(carId) {
+      if (!state.cart.includes(carId)) {
+        state.cart.push(carId);
+        saveCart();
+      }
+      closeModal();
+      navigate('checkout');
+    }
+
+    function removeFromCart(carId) {
+      state.cart = state.cart.filter(id => id !== carId);
+      saveCart();
+      showToast("Avtomobil savatdan o‘chirildi", "info");
+      renderApp();
+    }
+
+    function updateHeaderBadges() {
+      // Cart Badge
+      const cartBadge = document.getElementById('header-cart-badge');
+      const mobileCartBadge = document.getElementById('mobile-cart-count');
+      if (state.cart.length > 0) {
+        cartBadge.textContent = state.cart.length;
+        cartBadge.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+      }
+      if (mobileCartBadge) mobileCartBadge.textContent = state.cart.length;
+
+      // Favorites Badge
+      const favCount = getFavoritesList().length;
+      const favBadge = document.getElementById('nav-fav-badge');
+      if (favCount > 0) {
+        favBadge.textContent = favCount;
+        favBadge.classList.remove('hidden');
+      } else {
+        favBadge.classList.add('hidden');
+      }
+
+      // User Name
+      const userNameEl = document.getElementById('header-user-name');
+      if (state.currentUser) {
+        userNameEl.textContent = state.currentUser.name.split(' ')[0];
+      } else {
+        userNameEl.textContent = 'Kirish';
+      }
+
+      // Active Nav Highlight
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('bg-gold-500', 'text-black', 'font-bold');
+        btn.classList.add('text-zinc-300', 'hover:text-white');
+      });
+      const activeId = state.route === 'cabinet' && state.cabinetTab === 'favorites' ? 'nav-favorites' : `nav-${state.route}`;
+      const activeBtn = document.getElementById(activeId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-zinc-300', 'hover:text-white', 'text-gold-400');
+        activeBtn.classList.add('bg-gold-500', 'text-black', 'font-bold');
+      }
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.contains('hidden');
+      const shouldShow = force !== undefined ? force : isHidden;
+
+      if (shouldShow) {
+        menu.classList.remove('hidden');
+        icon.className = 'fa-solid fa-xmark';
+      } else {
+        menu.classList.add('hidden');
+        icon.className = 'fa-solid fa-bars';
+      }
+    }
+
+    /* ============================================================================
+       3. ROUTING & NAVIGATION
+       ============================================================================ */
+    function navigate(route, subTab = null) {
+      state.route = route;
+      if (route === 'cabinet' && subTab) state.cabinetTab = subTab;
+      if (route === 'admin' && subTab) state.adminTab = subTab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateHeaderBadges();
+      renderApp();
+    }
+
+    function filterByBrandFromHome(brand) {
+      state.filters.brand = brand;
+      navigate('catalog');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      state.filters.brand = document.getElementById('hero-brand').value;
+      state.filters.search = document.getElementById('hero-keyword').value.trim();
+      state.filters.maxPrice = document.getElementById('hero-max-price').value;
+      navigate('catalog');
+    }
+
+    /* ============================================================================
+       4. REUSABLE CAR CARD COMPONENT
+       ============================================================================ */
+    function renderCarCard(car) {
+      const fav = isFavorite(car.id);
+      const inCart = state.cart.includes(car.id);
+      const imgUrl = (car.images && car.images[0]) || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80';
+
+      return `
+        <div class="car-card group bg-charcoal border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Image Wrapper -->
+            <div onclick="openCarDetails('${car.id}')" class="relative h-56 overflow-hidden cursor-pointer bg-zinc-900">
+              <img src="${imgUrl}" alt="${car.brand} ${car.model}" class="car-img w-full h-full object-cover" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/30 opacity-80"></div>
+
+              <!-- Top Badges -->
+              <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/75 backdrop-blur-md text-gold-400 border border-gold-500/40">
+                  ${car.badge || 'Sotuvda'}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 backdrop-blur-md text-white">
+                  ${car.year}
+                </span>
+              </div>
+
+              <!-- Favorite Heart Button -->
+              <button onclick="toggleFavorite('${car.id}', event)"
+                      title="Sevimlilarga qo'shish"
+                      class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/60 hover:bg-black backdrop-blur-md border border-white/15 flex items-center justify-center transition transform hover:scale-110">
+                <i class="${fav ? 'fa-solid fa-heart text-red-500' : 'fa-regular fa-heart text-white'} text-sm"></i>
+              </button>
+
+              <!-- Brand Tag -->
+              <div class="absolute bottom-3 left-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400">${car.brand}</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5">
+              <h3 onclick="openCarDetails('${car.id}')" class="text-lg font-bold text-white group-hover:text-gold-400 transition cursor-pointer line-clamp-1">
+                ${car.brand} ${car.model}
+              </h3>
+
+              <!-- Key Specs Grid -->
+              <div class="grid grid-cols-3 gap-2 my-4 py-3 px-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs text-zinc-400">
+                <div class="flex flex-col items-center text-center gap-1">
+                  <i class="fa-solid fa-gauge-high text-gold-400/80"></i>
+                  <span class="text-zinc-200 font-medium">${car.mileage === 0 ? '0 km' : formatNumber(car.mileage) + ' km'}</span>
+                </div>
+                <div class="flex flex-col items-center text-center gap-1 border-x border-white/10 px-1">
+                  <i class="fa-solid fa-gas-pump text-gold-400/80"></i>
+                  <span class="text-zinc-200 font-medium truncate w-full">${car.fuel.split(' ')[0]}</span>
+                </div>
+                <div class="flex flex-col items-center text-center gap-1">
+                  <i class="fa-solid fa-gears text-gold-400/80"></i>
+                  <span class="text-zinc-200 font-medium truncate w-full">${car.transmission.split(' ')[0]}</span>
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div class="mb-4">
+                <span class="text-[11px] uppercase tracking-wider text-zinc-500 block">Narxi</span>
+                <div class="text-xl font-extrabold text-gold-gradient">${formatUZS(car.price)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="px-5 pb-5 pt-0 flex items-center gap-2.5">
+            <button onclick="openCarDetails('${car.id}')"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-semibold transition">
+              Batafsil
+            </button>
+            <button onclick="addToCart('${car.id}', event)"
+                    class="py-2.5 px-4 rounded-xl ${inCart ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-gold-gradient text-black font-bold shadow-gold'} text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid ${inCart ? 'fa-check' : 'fa-cart-plus'}"></i>
+              <span>${inCart ? 'Savatda' : 'Savatga'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       5. PAGE 1: HOME PAGE (BOSH SAHIFA)
+       ============================================================================ */
+    function renderHomePage() {
+      const popularCars = state.cars.filter(c => c.popular).slice(0, 6);
+      const newCars = state.cars.filter(c => c.isNewArrival).slice(0, 3);
+      const brands = [
+        { name: 'Chevrolet', icon: 'fa-shield' },
+        { name: 'BYD', icon: 'fa-bolt' },
+        { name: 'Mercedes-Benz', icon: 'fa-star' },
+        { name: 'BMW', icon: 'fa-gauge-max' },
+        { name: 'Kia', icon: 'fa-car-side' },
+        { name: 'Hyundai', icon: 'fa-compass' },
+        { name: 'Toyota', icon: 'fa-earth-asia' }
+      ];
+
+      return `
+        <!-- Luxury Hero Section -->
+        <section class="relative overflow-hidden border-b border-white/10">
+          <!-- Background Image with Dark Gold Vignette -->
+          <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=85"
+                 alt="Luxury Car" class="w-full h-full object-cover object-center opacity-40 scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+          </div>
+
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="max-w-3xl animate-fade-up">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs font-semibold uppercase tracking-widest mb-6">
+                <i class="fa-solid fa-sparkles text-gold-400"></i> O‘zbekistonning №1 Premium Avtomobil Platformasi
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                Orzuingizdagi <span class="text-gold-gradient">Premium Avtomobilni</span> Bugun Xarid Qiling
+              </h1>
+              <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8 max-w-2xl">
+                Chevrolet, BYD, Mercedes-Benz, BMW va Toyota’ning eng sara modellari. Kafolatlangan tarix, shaffof UZS narxlar hamda Payme, Click va Uzum Bank orqali qulay to‘lov.
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                <button onclick="navigate('catalog')" class="px-8 py-4 rounded-xl bg-gold-gradient text-black font-bold text-sm sm:text-base shadow-gold-lg hover:scale-[1.02] transition flex items-center gap-2.5">
+                  <span>Katalogni ko‘rish</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="navigate('admin')" class="px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                  <i class="fa-solid fa-plus text-gold-400"></i>
+                  <span>Avtomobil sotish</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Search Bar -->
+            <form onsubmit="handleHeroSearch(event)" class="mt-12 lg:mt-16 glass-panel p-4 sm:p-6 rounded-2xl border border-gold-500/25 shadow-2xl">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Marka tanlang</label>
+                  <select id="hero-brand" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                    <option value="Barchasi">Barcha markalar</option>
+                    <option value="Chevrolet">Chevrolet</option>
+                    <option value="BYD">BYD</option>
+                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Kia">Kia</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Toyota">Toyota</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Model yoki kalit so‘z</label>
+                  <input type="text" id="hero-keyword" placeholder="Masalan: Malibu, Song Plus, G63..."
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm placeholder-zinc-500 focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Maksimal narx (UZS)</label>
+                  <select id="hero-max-price" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                    <option value="">Cheklanmagan</option>
+                    <option value="450000000">450 000 000 so‘mgacha</option>
+                    <option value="700000000">700 000 000 so‘mgacha</option>
+                    <option value="1200000000">1 200 000 000 so‘mgacha</option>
+                    <option value="2000000000">2 000 000 000 so‘mgacha</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold hover:opacity-95 transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span>Avtomobil qidirish</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Brand Pills Showcase -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-bold text-white tracking-wide">Rasmiy va Ommabop Markalar</h2>
+            <button onclick="navigate('catalog')" class="text-xs font-semibold text-gold-400 hover:underline">Barchasini ko‘rish →</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            ${brands.map(b => `
+              <button onclick="filterByBrandFromHome('${b.name}')"
+                      class="group p-4 rounded-2xl bg-charcoal hover:bg-gold-500/10 border border-white/10 hover:border-gold-500/40 transition flex flex-col items-center justify-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-white/5 group-hover:bg-gold-500 group-hover:text-black flex items-center justify-center text-gold-400 transition">
+                  <i class="fa-solid ${b.icon}"></i>
+                </div>
+                <span class="text-sm font-semibold text-zinc-200 group-hover:text-white">${b.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Popular Cars Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 block mb-1">Eng ko‘p tanlangan</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Mashhur Avtomobillar</h2>
+            </div>
+            <button onclick="navigate('catalog')" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition self-start sm:self-auto">
+              Barcha avtomobillar (${state.cars.length})
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${popularCars.map(car => renderCarCard(car)).join('')}
+          </div>
+        </section>
+
+        <!-- Newly Added Cars Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 block mb-1">Yangi kelgan modellar</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Yangi Qo‘shilgan Mashinalar</h2>
+            </div>
+            <button onclick="state.filters.sort='year-desc'; navigate('catalog')" class="text-sm font-semibold text-gold-400 hover:underline">
+              Yangilarini saralash →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${newCars.map(car => renderCarCard(car)).join('')}
+          </div>
+        </section>
+
+        <!-- Luxury Guarantees Banner -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="rounded-3xl bg-gradient-to-br from-charcoal via-graphite to-charcoal border border-gold-500/25 p-8 sm:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                  <i class="fa-solid fa-certificate text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white mb-1">100% Tekshirilgan Tarix</h3>
+                  <p class="text-sm text-zinc-400 leading-relaxed">Har bir avtomobil 150 nuqtali texnik ko‘rik va yuridik tozalik tekshiruvidan o‘tgan.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                  <i class="fa-solid fa-wallet text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white mb-1">Qulay To‘lov Tizimlari</h3>
+                  <p class="text-sm text-zinc-400 leading-relaxed">Click, Payme, Uzum Bank yoki rasmiy bank o‘tkazmasi orqali xavfsiz to‘lov imkoniyati.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                  <i class="fa-solid fa-truck-fast text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white mb-1">Respublika Bo‘ylab Yetkazish</h3>
+                  <p class="text-sm text-zinc-400 leading-relaxed">Toshkent va O‘zbekistonning barcha 12 viloyatiga maxsus evakuator orqali yetkazib beramiz.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ============================================================================
+       6. PAGE 2: CATALOG PAGE (MASHINALAR KATALOGI)
+       ============================================================================ */
+    function getFilteredCars() {
+      let list = [...state.cars];
+
+      // Search query
+      if (state.filters.search) {
+        const q = state.filters.search.toLowerCase();
+        list = list.filter(c =>
+          c.brand.toLowerCase().includes(q) ||
+          c.model.toLowerCase().includes(q) ||
+          c.color.toLowerCase().includes(q) ||
+          String(c.year).includes(q)
+        );
+      }
+
+      // Brand
+      if (state.filters.brand && state.filters.brand !== 'Barchasi') {
+        list = list.filter(c => c.brand === state.filters.brand);
+      }
+
+      // Fuel
+      if (state.filters.fuel && state.filters.fuel !== 'Barchasi') {
+        list = list.filter(c => c.fuel.toLowerCase().includes(state.filters.fuel.toLowerCase()));
+      }
+
+      // Max Price
+      if (state.filters.maxPrice) {
+        const maxP = Number(state.filters.maxPrice);
+        if (!isNaN(maxP) && maxP > 0) {
+          list = list.filter(c => c.price <= maxP);
+        }
+      }
+
+      // Min Year
+      if (state.filters.minYear) {
+        const minY = Number(state.filters.minYear);
+        if (!isNaN(minY) && minY > 0) {
+          list = list.filter(c => c.year >= minY);
+        }
+      }
+
+      // Sorting
+      switch (state.filters.sort) {
+        case 'price-asc':
+          list.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-desc':
+          list.sort((a, b) => b.price - a.price);
+          break;
+        case 'year-desc':
+          list.sort((a, b) => b.year - a.year);
+          break;
+        case 'mileage-asc':
+          list.sort((a, b) => a.mileage - b.mileage);
+          break;
+        case 'brand-asc':
+          list.sort((a, b) => a.brand.localeCompare(b.brand));
+          break;
+      }
+
+      return list;
+    }
+
+    function updateFilter(key, value) {
+      state.filters[key] = value;
+      renderApp();
+    }
+
+    function resetFilters() {
+      state.filters = {
+        search: '',
+        brand: 'Barchasi',
+        fuel: 'Barchasi',
+        maxPrice: '',
+        minYear: '',
+        sort: 'default'
+      };
+      renderApp();
+    }
+
+    function renderCatalogPage() {
+      const filtered = getFilteredCars();
+      const allBrands = ['Barchasi', ...new Set(state.cars.map(c => c.brand))];
+      const fuels = ['Barchasi', 'Benzin', 'Gibrid', 'Elektromobil'];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <!-- Page Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/10">
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Avtomobillar Katalogi</h1>
+              <p class="text-zinc-400 text-sm mt-1">Jami <span class="text-gold-400 font-bold">${filtered.length}</span> ta avtomobil topildi</p>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-3">
+              <label class="text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap">Saralash:</label>
+              <select onchange="updateFilter('sort', this.value)"
+                      class="px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none">
+                <option value="default" ${state.filters.sort === 'default' ? 'selected' : ''}>Tavsiya etilgan</option>
+                <option value="price-asc" ${state.filters.sort === 'price-asc' ? 'selected' : ''}>Narx: arzonidan qimmatiga</option>
+                <option value="price-desc" ${state.filters.sort === 'price-desc' ? 'selected' : ''}>Narx: qimmatidan arzoniga</option>
+                <option value="year-desc" ${state.filters.sort === 'year-desc' ? 'selected' : ''}>Yili: eng yangilari</option>
+                <option value="mileage-asc" ${state.filters.sort === 'mileage-asc' ? 'selected' : ''}>Yurilgan masofasi: kamidan</option>
+                <option value="brand-asc" ${state.filters.sort === 'brand-asc' ? 'selected' : ''}>Markasi bo‘yicha (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Filter Bar & Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-8">
+            <!-- Left Sidebar Filters -->
+            <aside class="lg:col-span-1 space-y-6">
+              <div class="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-5 sticky top-24">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-gold-400"></i> Filtrlar
+                  </h3>
+                  <button onclick="resetFilters()" class="text-xs text-gold-400 hover:underline">Tozalash</button>
+                </div>
+
+                <!-- Search -->
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-2">Qidiruv</label>
+                  <div class="relative">
+                    <input id="catalog-search" type="text" value="${state.filters.search}"
+                           oninput="updateFilter('search', this.value)"
+                           placeholder="Model, rang, yil..."
+                           class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                    <i class="fa-solid fa-search text-zinc-500 text-xs absolute left-3.5 top-3.5"></i>
+                  </div>
+                </div>
+
+                <!-- Brand Pills -->
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-2">Avtomobil Markasi</label>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${allBrands.map(b => `
+                      <button onclick="updateFilter('brand', '${b}')"
+                              class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.filters.brand === b ? 'bg-gold-500 text-black font-bold' : 'bg-white/5 text-zinc-300 hover:bg-white/10'}">
+                        ${b}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Fuel Type -->
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-2">Yoqilg‘i turi</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    ${fuels.map(f => `
+                      <button onclick="updateFilter('fuel', '${f}')"
+                              class="px-3 py-2 rounded-lg text-xs font-medium text-left transition ${state.filters.fuel === f ? 'bg-gold-500/20 border border-gold-500 text-gold-300 font-semibold' : 'bg-obsidian border border-white/10 text-zinc-400 hover:text-white'}">
+                        ${f}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Min Year -->
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-2">Ishlab chiqarilgan yili (dan)</label>
+                  <select onchange="updateFilter('minYear', this.value)"
+                          class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none">
+                    <option value="">Barcha yillar</option>
+                    <option value="2025" ${state.filters.minYear === '2025' ? 'selected' : ''}>2025 va undan yangi</option>
+                    <option value="2024" ${state.filters.minYear === '2024' ? 'selected' : ''}>2024 va undan yangi</option>
+                    <option value="2023" ${state.filters.minYear === '2023' ? 'selected' : ''}>2023 va undan yangi</option>
+                  </select>
+                </div>
+
+                <!-- Max Price -->
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-2">Maksimal narx (UZS)</label>
+                  <select onchange="updateFilter('maxPrice', this.value)"
+                          class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none">
+                    <option value="">Barcha narxlar</option>
+                    <option value="450000000" ${state.filters.maxPrice === '450000000' ? 'selected' : ''}>450 000 000 so‘mgacha</option>
+                    <option value="700000000" ${state.filters.maxPrice === '700000000' ? 'selected' : ''}>700 000 000 so‘mgacha</option>
+                    <option value="1200000000" ${state.filters.maxPrice === '1200000000' ? 'selected' : ''}>1 200 000 000 so‘mgacha</option>
+                    <option value="2000000000" ${state.filters.maxPrice === '2000000000' ? 'selected' : ''}>2 000 000 000 so‘mgacha</option>
+                  </select>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Results Grid -->
+            <div class="lg:col-span-3">
+              ${filtered.length === 0 ? `
+                <div class="p-16 rounded-3xl bg-charcoal border border-white/10 text-center">
+                  <div class="w-16 h-16 rounded-full bg-gold-500/10 text-gold-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-car-burst"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-2">Avtomobil topilmadi</h3>
+                  <p class="text-zinc-400 text-sm mb-6">Tanlangan filtrlar bo‘yicha avtomobillar mavjud emas. Filtrlarni o‘zgartirib ko‘ring.</p>
+                  <button onclick="resetFilters()" class="px-6 py-3 rounded-xl bg-gold-gradient text-black font-bold text-sm">
+                    Barcha filtrlarni tozalash
+                  </button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  ${filtered.map(car => renderCarCard(car)).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       7. MODAL: CAR DETAILS (MASHINA HAQIDA BATAFSIL)
+       ============================================================================ */
+    function openCarDetails(carId) {
+      const car = state.cars.find(c => c.id === carId);
+      if (!car) return;
+
+      const fav = isFavorite(car.id);
+      const inCart = state.cart.includes(car.id);
+      const images = car.images && car.images.length ? car.images : ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85'];
+
+      const modalHTML = `
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/30">${car.brand}</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white truncate">${car.model} (${car.year})</h2>
+          </div>
+          <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Image Gallery -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="relative rounded-2xl overflow-hidden bg-black h-64 sm:h-80 border border-white/10">
+                <img id="detail-main-img" src="${images[0]}" alt="${car.model}" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-black/75 text-gold-400 border border-gold-500/40">
+                  ${car.badge || 'Sotuvda'}
+                </span>
+              </div>
+              ${images.length > 1 ? `
+                <div class="flex gap-2.5 overflow-x-auto pb-1">
+                  ${images.map((img, i) => `
+                    <button onclick="document.getElementById('detail-main-img').src='${img}'"
+                            class="w-20 h-14 rounded-xl overflow-hidden border-2 border-white/15 hover:border-gold-500 shrink-0 transition">
+                      <img src="${img}" class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Description -->
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Avtomobil haqida</h4>
+                <p class="text-sm text-zinc-300 leading-relaxed">${car.description || 'Rasmiy kafolatga ega premium avtomobil.'}</p>
+              </div>
+            </div>
+
+            <!-- Right Specs, Price & Seller -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+              <div>
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-gold-500/15 to-transparent border border-gold-500/30 mb-5">
+                  <span class="text-xs uppercase tracking-wider text-zinc-400 block">Rasmiy narxi</span>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-gold-gradient mt-1">${formatUZS(car.price)}</div>
+                  <span class="text-xs text-emerald-400 mt-1 inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Sotuvda mavjud • Tezkor rasmiylashtirish
+                  </span>
+                </div>
+
+                <!-- Technical Specifications Table -->
+                <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Texnik xususiyatlari</h4>
+                <div class="divide-y divide-white/10 rounded-2xl bg-obsidian border border-white/10 text-sm">
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Ishlab chiqarilgan yili</span>
+                    <span class="font-semibold text-white">${car.year}-yil</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Yurilgan masofasi</span>
+                    <span class="font-semibold text-white">${car.mileage === 0 ? '0 km (Yangi)' : formatNumber(car.mileage) + ' km'}</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Dvigatel</span>
+                    <span class="font-semibold text-white text-right">${car.engine}</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Uzatmalar qutisi</span>
+                    <span class="font-semibold text-white text-right">${car.transmission}</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Yoqilg‘i turi</span>
+                    <span class="font-semibold text-white">${car.fuel}</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Rangi</span>
+                    <span class="font-semibold text-white text-right">${car.color}</span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5">
+                    <span class="text-zinc-400">Kuzov turi</span>
+                    <span class="font-semibold text-white">${car.bodyType}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Seller Info Card -->
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Sotuvchi ma’lumoti</span>
+                  <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
+                    <i class="fa-solid fa-badge-check"></i> Tasdiqlangan
+                  </span>
+                </div>
+                <p class="font-bold text-white text-sm">${car.seller?.name || 'AvtoElite Rasmiy Salon'}</p>
+                <p class="text-xs text-zinc-400 mt-1"><i class="fa-solid fa-location-dot text-gold-400 mr-1.5"></i>${car.seller?.city || 'Toshkent shahri'}</p>
+                <p class="text-xs text-zinc-300 mt-1 font-medium"><i class="fa-solid fa-phone text-gold-400 mr-1.5"></i>${car.seller?.phone || '+998 71 200-88-99'}</p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="space-y-2.5 pt-2">
+                <button onclick="buyNow('${car.id}')"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-black font-extrabold text-sm shadow-gold hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Hoziroq sotib olish</span>
+                </button>
+                <div class="flex gap-2.5">
+                  <button onclick="addToCart('${car.id}'); openCarDetails('${car.id}')"
+                          class="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid ${inCart ? 'fa-check text-emerald-400' : 'fa-cart-plus text-gold-400'}"></i>
+                    <span>${inCart ? 'Savatga qo‘shilgan' : 'Savatga qo‘shish'}</span>
+                  </button>
+                  <button onclick="toggleFavorite('${car.id}'); openCarDetails('${car.id}')"
+                          class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white transition">
+                    <i class="${fav ? 'fa-solid fa-heart text-red-500' : 'fa-regular fa-heart'}"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal(modalHTML);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    /* ============================================================================
+       8. PAGE 3: SHOPPING CART (SAVAT)
+       ============================================================================ */
+    function applyPromoCode() {
+      const codeInput = document.getElementById('promo-input')?.value.trim().toUpperCase();
+      if (codeInput === 'UZBEK2026' || codeInput === 'ELITE') {
+        state.promoDiscount = 0.03; // 3% luxury VIP discount
+        state.promoCodeApplied = codeInput;
+        showToast(`"${codeInput}" promokodi qo‘llanildi! 3% VIP chegirma berildi.`, 'success');
+      } else {
+        state.promoDiscount = 0;
+        state.promoCodeApplied = '';
+        showToast("Noto‘g‘ri promokod. Sinab ko‘ring: UZBEK2026", 'error');
+      }
+      renderApp();
+    }
+
+    function renderCartPage() {
+      const cartCars = state.cart.map(id => state.cars.find(c => c.id === id)).filter(Boolean);
+      const subtotal = cartCars.reduce((sum, c) => sum + Number(c.price), 0);
+      const discountAmount = Math.round(subtotal * state.promoDiscount);
+      const total = subtotal - discountAmount;
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div class="flex items-center justify-between pb-6 border-b border-white/10 mb-8">
+            <div>
+              <h1 class="text-3xl font-extrabold text-white">Xarid Savati</h1>
+              <p class="text-sm text-zinc-400 mt-1">Tanlangan avtomobillar soni: <span class="text-gold-400 font-bold">${cartCars.length} ta</span></p>
+            </div>
+            <button onclick="navigate('catalog')" class="text-sm font-semibold text-gold-400 hover:underline">
+              ← Katalogga qaytish
+            </button>
+          </div>
+
+          ${cartCars.length === 0 ? `
+            <div class="p-16 rounded-3xl bg-charcoal border border-white/10 text-center">
+              <div class="w-20 h-20 rounded-full bg-gold-500/10 text-gold-400 flex items-center justify-center mx-auto mb-5 text-3xl">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-white mb-2">Savatingiz hozircha bo‘sh</h2>
+              <p class="text-zinc-400 text-sm max-w-md mx-auto mb-8">
+                Katalogimizdan o‘zingizga yoqqan avtomobilni tanlang va savatga qo‘shing.
+              </p>
+              <button onclick="navigate('catalog')" class="px-8 py-3.5 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold">
+                Avtomobillarni ko‘rish
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <!-- Cart Items List -->
+              <div class="lg:col-span-2 space-y-4">
+                ${cartCars.map(car => `
+                  <div class="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <img onclick="openCarDetails('${car.id}')" src="${car.images[0]}" alt="${car.model}"
+                         class="w-full sm:w-40 h-28 rounded-xl object-cover cursor-pointer border border-white/10" />
+                    <div class="flex-1 min-w-0">
+                      <span class="text-xs font-bold uppercase tracking-wider text-gold-400">${car.brand}</span>
+                      <h3 onclick="openCarDetails('${car.id}')" class="text-lg font-bold text-white hover:text-gold-400 cursor-pointer truncate">
+                        ${car.model}
+                      </h3>
+                      <p class="text-xs text-zinc-400 mt-1">${car.year}-yil • ${car.mileage === 0 ? '0 km' : formatNumber(car.mileage) + ' km'} • ${car.fuel}</p>
+                      <div class="text-lg font-extrabold text-white mt-2">${formatUZS(car.price)}</div>
+                    </div>
+                    <button onclick="removeFromCart('${car.id}')"
+                            title="Savatdan o'chirish"
+                            class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-semibold transition flex items-center gap-1.5 self-end sm:self-center">
+                      <i class="fa-solid fa-trash-can"></i> O‘chirish
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Order Summary Box -->
+              <div class="lg:col-span-1">
+                <div class="p-6 rounded-2xl bg-charcoal border border-gold-500/30 sticky top-24 space-y-5">
+                  <h3 class="text-lg font-bold text-white border-b border-white/10 pb-3">Buyurtma xulosasi</h3>
+
+                  <!-- Promo code -->
+                  <div>
+                    <label class="block text-xs text-zinc-400 mb-1.5">Promokod (masalan: <span class="text-gold-400">UZBEK2026</span>)</label>
+                    <div class="flex gap-2">
+                      <input id="promo-input" type="text" value="${state.promoCodeApplied}" placeholder="Kodni kiriting"
+                             class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white uppercase focus:border-gold-500 focus:outline-none" />
+                      <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
+                        Qo‘llash
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2.5 text-sm border-t border-white/10 pt-4">
+                    <div class="flex justify-between text-zinc-400">
+                      <span>Avtomobillar (${cartCars.length} ta):</span>
+                      <span class="text-white font-medium">${formatUZS(subtotal)}</span>
+                    </div>
+                    ${discountAmount > 0 ? `
+                      <div class="flex justify-between text-emerald-400">
+                        <span>VIP Chegirma (3%):</span>
+                        <span>-${formatUZS(discountAmount)}</span>
+                      </div>
+                    ` : ''}
+                    <div class="flex justify-between text-zinc-400">
+                      <span>Rasmiylashtirish xizmati:</span>
+                      <span class="text-emerald-400 font-medium">Bepul</span>
+                    </div>
+                    <div class="flex justify-between items-baseline border-t border-white/10 pt-3">
+                      <span class="font-bold text-white">Jami to‘lov:</span>
+                      <span class="text-xl font-extrabold text-gold-gradient">${formatUZS(total)}</span>
+                    </div>
+                  </div>
+
+                  <button onclick="navigate('checkout')"
+                          class="w-full py-4 px-6 rounded-xl bg-gold-gradient text-black font-extrabold text-sm shadow-gold hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                    <span>Buyurtma berish</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       9. PAGE 4: CHECKOUT & PAYMENT (TO'LOV VA BUYURTMA)
+       ============================================================================ */
+    function renderCheckoutPage() {
+      const cartCars = state.cart.map(id => state.cars.find(c => c.id === id)).filter(Boolean);
+      if (cartCars.length === 0) {
+        navigate('cart');
+        return '';
+      }
+
+      const subtotal = cartCars.reduce((sum, c) => sum + Number(c.price), 0);
+      const discountAmount = Math.round(subtotal * state.promoDiscount);
+      const total = subtotal - discountAmount;
+
+      const defaultName = state.currentUser ? state.currentUser.name : '';
+      const defaultPhone = state.currentUser ? state.currentUser.phone : '+998 ';
+      const defaultAddress = state.currentUser ? state.currentUser.address : '';
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div class="mb-8">
+            <button onclick="navigate('cart')" class="text-xs font-semibold text-gold-400 hover:underline mb-2 inline-block">← Savatga qaytish</button>
+            <h1 class="text-3xl font-extrabold text-white">Buyurtmani Rasmiylashtirish va To‘lov</h1>
+          </div>
+
+          <form onsubmit="processOrderSubmit(event, ${total})" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Form -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Customer Info -->
+              <div class="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-gold-500 text-black text-xs font-extrabold flex items-center justify-center">1</span>
+                  Xaridor ma’lumotlari
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Ism va familiyangiz *</label>
+                    <input type="text" id="chk-name" required value="${defaultName}" placeholder="Masalan: Jasur Karimov"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Telefon raqamingiz *</label>
+                    <input type="tel" id="chk-phone" required value="${defaultPhone}" placeholder="+998 90 123-45-67"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Option -->
+              <div class="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-gold-500 text-black text-xs font-extrabold flex items-center justify-center">2</span>
+                  Qabul qilish usuli
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="deliveryType" value="pickup" checked onchange="document.getElementById('delivery-address-box').classList.add('hidden')" class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition">
+                      <div class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-building text-gold-400"></i> Avtosalondan olib ketish
+                      </div>
+                      <p class="text-xs text-zinc-400 mt-1">Toshkent bosh ofisidan o‘zingiz olib ketasiz (Bepul)</p>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="deliveryType" value="delivery" onchange="document.getElementById('delivery-address-box').classList.remove('hidden')" class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition">
+                      <div class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-truck-fast text-gold-400"></i> Yetkazib berish
+                      </div>
+                      <p class="text-xs text-zinc-400 mt-1">O‘zbekiston bo‘ylab maxsus evakuatorda yetkazish</p>
+                    </div>
+                  </label>
+                </div>
+
+                <div id="delivery-address-box" class="hidden pt-2">
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Yetkazib berish manzili (Viloyat, shahar, ko‘cha)</label>
+                  <input type="text" id="chk-address" value="${defaultAddress}" placeholder="Masalan: Samarqand sh., Registon ko‘chasi, 12-uy"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-gold-500 text-black text-xs font-extrabold flex items-center justify-center">3</span>
+                    To‘lov usulini tanlang
+                  </h3>
+                  <button type="button" onclick="navigate('admin', 'api')" class="text-xs text-gold-400 hover:underline">
+                    API integratsiya talablari →
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Payme" checked class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-[#00CCCC] peer-checked:bg-[#00CCCC]/10 transition flex items-center justify-between">
+                      <div>
+                        <span class="font-extrabold text-[#00E5E5] text-base">Payme</span>
+                        <p class="text-xs text-zinc-400">Uzcard / Humo / Visa orqali</p>
+                      </div>
+                      <i class="fa-solid fa-credit-card text-[#00E5E5]"></i>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Click" class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-[#0073FF] peer-checked:bg-[#0073FF]/10 transition flex items-center justify-between">
+                      <div>
+                        <span class="font-extrabold text-[#4DA3FF] text-base">CLICK Evolution</span>
+                        <p class="text-xs text-zinc-400">Tezkor mobil to‘lov</p>
+                      </div>
+                      <i class="fa-solid fa-mobile-screen-button text-[#4DA3FF]"></i>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Uzum Bank" class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-[#7000FF] peer-checked:bg-[#7000FF]/10 transition flex items-center justify-between">
+                      <div>
+                        <span class="font-extrabold text-[#B366FF] text-base">Uzum Bank</span>
+                        <p class="text-xs text-zinc-400">QR va muddatli to‘lov imkoniyati</p>
+                      </div>
+                      <i class="fa-solid fa-qrcode text-[#B366FF]"></i>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Naqd pul" class="peer sr-only" />
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/15 peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition flex items-center justify-between">
+                      <div>
+                        <span class="font-extrabold text-gold-400 text-base">Naqd pul / Kassa</span>
+                        <p class="text-xs text-zinc-400">Avtosalon kassasida to‘lash</p>
+                      </div>
+                      <i class="fa-solid fa-money-bill-wave text-gold-400"></i>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Order Summary -->
+            <div class="lg:col-span-5">
+              <div class="p-6 rounded-2xl bg-charcoal border border-gold-500/30 sticky top-24 space-y-5">
+                <h3 class="text-lg font-bold text-white">Sizning buyurtmangiz</h3>
+                <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  ${cartCars.map(c => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-obsidian border border-white/10">
+                      <img src="${c.images[0]}" class="w-16 h-12 rounded-lg object-cover" />
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-white truncate">${c.brand} ${c.model}</p>
+                        <p class="text-xs text-gold-400 font-semibold">${formatUZS(c.price)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="border-t border-white/10 pt-4 space-y-2 text-sm">
+                  <div class="flex justify-between text-zinc-400">
+                    <span>Jami qiymat:</span>
+                    <span class="text-white">${formatUZS(subtotal)}</span>
+                  </div>
+                  ${discountAmount > 0 ? `
+                    <div class="flex justify-between text-emerald-400">
+                      <span>Chegirma:</span>
+                      <span>-${formatUZS(discountAmount)}</span>
+                    </div>
+                  ` : ''}
+                  <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                    <span class="font-bold text-white">To‘lanadigan summa:</span>
+                    <span class="text-xl font-extrabold text-gold-gradient">${formatUZS(total)}</span>
+                  </div>
+                </div>
+
+                <button type="submit"
+                        class="w-full py-4 px-6 rounded-xl bg-gold-gradient text-black font-extrabold text-sm shadow-gold hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-lock"></i>
+                  <span>Buyurtmani tasdiqlash</span>
+                </button>
+                <p class="text-[11px] text-zinc-500 text-center">
+                  Tugmani bosish orqali siz ommaviy oferta shartlariga rozilik bildirasiz.
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function processOrderSubmit(e, totalAmount) {
+      e.preventDefault();
+      const customerName = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+      const address = deliveryType === 'delivery'
+        ? (document.getElementById('chk-address').value.trim() || 'Toshkent shahri')
+        : 'Avtosalondan olib ketish (Toshkent bosh ofis)';
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      const cartCars = state.cart.map(id => state.cars.find(c => c.id === id)).filter(Boolean);
+      const orderId = 'ORD-' + Math.floor(10000 + Math.random() * 90000);
+
+      // Show Interactive Payment Gateway Simulation Modal
+      openModal(`
+        <div class="p-6 sm:p-8 text-center space-y-5">
+          <div class="w-16 h-16 rounded-2xl bg-gold-500/15 border border-gold-500/40 text-gold-400 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">${paymentMethod} To‘lov Shlyuzi</span>
+            <h3 class="text-2xl font-extrabold text-white mt-1">${formatUZS(totalAmount)}</h3>
+            <p class="text-xs text-zinc-400 mt-1">Buyurtma raqami: <span class="text-white font-mono">${orderId}</span></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 text-left text-xs space-y-2 text-zinc-300">
+            <div class="flex justify-between"><span class="text-zinc-500">Mijoz:</span><span class="font-semibold">${customerName}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Telefon:</span><span class="font-semibold">${phone}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">To‘lov usuli:</span><span class="font-semibold text-gold-400">${paymentMethod}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Merchant ID:</span><span class="font-mono text-zinc-400">AVTOELITE_UZ_9921</span></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button onclick="finalizeOrder('${orderId}', '${customerName.replace(/'/g, "\\'")}', '${phone}', '${deliveryType}', '${address.replace(/'/g, "\\'")}', '${paymentMethod}', ${totalAmount})"
+                    class="flex-1 py-3.5 px-6 rounded-xl bg-gold-gradient text-black font-extrabold text-sm shadow-gold">
+              <i class="fa-solid fa-check-circle mr-1.5"></i> To‘lovni tasdiqlash
+            </button>
+            <button onclick="closeModal()" class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white">
+              Bekor qilish
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function finalizeOrder(orderId, customerName, phone, deliveryType, address, paymentMethod, total) {
+      const cartCars = state.cart.map(id => state.cars.find(c => c.id === id)).filter(Boolean);
+      const now = new Date();
+      const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newOrder = {
+        id: orderId,
+        userId: state.currentUser ? state.currentUser.id : 'guest',
+        customerName,
+        phone,
+        deliveryType,
+        address,
+        paymentMethod,
+        items: cartCars.map(c => ({
+          id: c.id,
+          brand: c.brand,
+          model: c.model,
+          year: c.year,
+          price: c.price,
+          image: c.images[0]
+        })),
+        total,
+        status: paymentMethod === 'Naqd pul' ? 'Kutilmoqda' : 'Tasdiqlangan',
+        createdAt: timestamp
+      };
+
+      state.orders.unshift(newOrder);
+      saveOrders();
+
+      state.cart = [];
+      state.promoDiscount = 0;
+      state.promoCodeApplied = '';
+      saveCart();
+
+      closeModal();
+      showToast(`Tabriklaymiz! Buyurtmangiz (${orderId}) muvaffaqiyatli qabul qilindi!`, 'success');
+      navigate('cabinet', 'orders');
+    }
+
+    /* ============================================================================
+       10. PAGE 5: USER CABINET (SHAXSIY KABINET)
+       ============================================================================ */
+    function handleAuthLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!user) {
+        showToast("Email yoki parol noto‘g‘ri!", "error");
+        return;
+      }
+      if (user.blocked) {
+        showToast("Ushbu hisob administrator tomonidan bloklangan.", "error");
+        return;
+      }
+
+      state.currentUser = user;
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+      updateHeaderBadges();
+      showToast(`Xush kelibsiz, ${user.name}!`, "success");
+      renderApp();
+    }
+
+    function handleAuthRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast("Bu email bilan foydalanuvchi allaqachon ro‘yxatdan o‘tgan!", "error");
+        return;
+      }
+
+      const guestFavs = JSON.parse(localStorage.getItem('avtoelite_guest_favs') || '[]');
+      const newUser = {
+        id: 'user-' + Date.now(),
+        name,
+        email,
+        phone,
+        password,
+        role: 'user',
+        address: 'Toshkent shahri',
+        favorites: guestFavs,
+        blocked: false
+      };
+
+      state.users.push(newUser);
+      state.currentUser = newUser;
+      saveUsers();
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(newUser));
+      updateHeaderBadges();
+      showToast("Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!", "success");
+      renderApp();
+    }
+
+    function loginAsDemoUser() {
+      const demo = state.users.find(u => u.id === 'user-demo') || state.users[0];
+      state.currentUser = demo;
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(demo));
+      updateHeaderBadges();
+      showToast(`Demo profilga kirdingiz: ${demo.name}`, "success");
+      renderApp();
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      updateHeaderBadges();
+      showToast("Tizimdan chiqdingiz", "info");
+      renderApp();
+    }
+
+    function updateUserProfile(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      state.currentUser.name = document.getElementById('prof-name').value.trim();
+      state.currentUser.phone = document.getElementById('prof-phone').value.trim();
+      state.currentUser.address = document.getElementById('prof-address').value.trim();
+      saveUsers();
+      updateHeaderBadges();
+      showToast("Profil ma’lumotlari saqlandi!", "success");
+      renderApp();
+    }
+
+    function getOrderStatusBadge(status) {
+      const map = {
+        'Kutilmoqda': 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+        'Tasdiqlangan': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        'Yetkazilmoqda': 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+        'Yakunlangan': 'bg-gold-500/20 text-gold-400 border-gold-500/40',
+        'Bekor qilingan': 'bg-red-500/15 text-red-400 border-red-500/30'
+      };
+      return map[status] || 'bg-white/10 text-zinc-300 border-white/15';
+    }
+
+    function renderCabinetPage() {
+      // If not logged in, show Auth screen (with quick access to guest favorites/orders)
+      if (!state.currentUser) {
+        return `
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
+            <div class="text-center max-w-xl mx-auto mb-10">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Shaxsiy kabinet</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Tizimga kirish yoki ro‘yxatdan o‘tish</h1>
+              <p class="text-sm text-zinc-400 mt-2">Buyurtmalar tarixini kuzatish va sevimli avtomobillarni saqlash uchun kabinetga kiring.</p>
+              <button onclick="loginAsDemoUser()" class="mt-4 px-5 py-2.5 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-bold transition">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Bir bosishda Demo foydalanuvchi sifatida kirish
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Login Form -->
+              <form onsubmit="handleAuthLogin(event)" class="p-7 rounded-3xl bg-charcoal border border-white/10 space-y-4">
+                <h2 class="text-xl font-bold text-white mb-2">Kirish (Login)</h2>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Elektron pochta</label>
+                  <input id="login-email" type="email" required value="sardor@mail.uz"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Parol</label>
+                  <input id="login-password" type="password" required value="123456"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold">
+                  Kabinetga kirish
+                </button>
+                <p class="text-[11px] text-zinc-500">Admin kirish uchun: <span class="text-zinc-300">admin@avtoelite.uz</span> / parol: <span class="text-zinc-300">admin</span></p>
+              </form>
+
+              <!-- Register Form -->
+              <form onsubmit="handleAuthRegister(event)" class="p-7 rounded-3xl bg-charcoal border border-white/10 space-y-4">
+                <h2 class="text-xl font-bold text-white mb-2">Yangi hisob yaratish</h2>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Ism va familiya</label>
+                  <input id="reg-name" type="text" required placeholder="Ismingizni kiriting"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Telefon raqam</label>
+                  <input id="reg-phone" type="tel" required value="+998 "
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Email</label>
+                  <input id="reg-email" type="email" required placeholder="email@example.uz"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Parol yarating</label>
+                  <input id="reg-password" type="password" required placeholder="Kamida 6 ta belgi"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition">
+                  Ro‘yxatdan o‘tish
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      // Logged-in Cabinet View
+      const favIds = getFavoritesList();
+      const favCars = favIds.map(id => state.cars.find(c => c.id === id)).filter(Boolean);
+      const userOrders = state.orders.filter(o => o.userId === state.currentUser.id || state.currentUser.role === 'admin');
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <!-- Profile Header Card -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-charcoal via-graphite to-charcoal border border-gold-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gold-gradient text-black flex items-center justify-center text-2xl font-extrabold shadow-gold">
+                ${state.currentUser.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h1 class="text-2xl font-extrabold text-white">${state.currentUser.name}</h1>
+                  ${state.currentUser.role === 'admin' ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500 text-black">ADMIN</span>' : ''}
+                </div>
+                <p class="text-sm text-zinc-400">${state.currentUser.email} • ${state.currentUser.phone}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              ${state.currentUser.role === 'admin' ? `
+                <button onclick="navigate('admin')" class="px-4 py-2.5 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-bold">
+                  Admin Panelga o‘tish
+                </button>
+              ` : ''}
+              <button onclick="logoutUser()" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-bold transition">
+                <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish
+              </button>
+            </div>
+          </div>
+
+          <!-- Cabinet Tabs -->
+          <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4 mb-8">
+            <button onclick="state.cabinetTab='favorites'; renderApp()"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold transition ${state.cabinetTab === 'favorites' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-heart mr-1.5"></i> Sevimli mashinalar (${favCars.length})
+            </button>
+            <button onclick="state.cabinetTab='orders'; renderApp()"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold transition ${state.cabinetTab === 'orders' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-receipt mr-1.5"></i> Buyurtmalar tarixi (${userOrders.length})
+            </button>
+            <button onclick="state.cabinetTab='profile'; renderApp()"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold transition ${state.cabinetTab === 'profile' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-user-gear mr-1.5"></i> Profil sozlamalari
+            </button>
+          </div>
+
+          <!-- Tab Content -->
+          ${state.cabinetTab === 'favorites' ? `
+            ${favCars.length === 0 ? `
+              <div class="p-14 rounded-3xl bg-charcoal border border-white/10 text-center">
+                <p class="text-zinc-400 mb-4">Sevimli avtomobillar ro‘yxatingiz bo‘sh.</p>
+                <button onclick="navigate('catalog')" class="px-6 py-3 rounded-xl bg-gold-gradient text-black font-bold text-sm">Katalogga o‘tish</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${favCars.map(car => renderCarCard(car)).join('')}
+              </div>
+            `}
+          ` : ''}
+
+          ${state.cabinetTab === 'orders' ? `
+            ${userOrders.length === 0 ? `
+              <div class="p-14 rounded-3xl bg-charcoal border border-white/10 text-center">
+                <p class="text-zinc-400 mb-4">Sizda hali buyurtmalar tarixi mavjud emas.</p>
+                <button onclick="navigate('catalog')" class="px-6 py-3 rounded-xl bg-gold-gradient text-black font-bold text-sm">Xaridni boshlash</button>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${userOrders.map(ord => `
+                  <div class="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div>
+                        <span class="font-mono text-sm font-bold text-gold-400">${ord.id}</span>
+                        <span class="text-xs text-zinc-400 ml-3">${ord.createdAt}</span>
+                      </div>
+                      <span class="px-3 py-1 rounded-full text-xs font-bold border ${getOrderStatusBadge(ord.status)}">
+                        ${ord.status}
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div class="space-y-2">
+                        ${ord.items.map(item => `
+                          <div class="flex items-center gap-3">
+                            <img src="${item.image}" class="w-16 h-11 rounded-lg object-cover" />
+                            <div>
+                              <p class="text-sm font-bold text-white">${item.brand} ${item.model} (${item.year})</p>
+                              <p class="text-xs text-zinc-400">${formatUZS(item.price)}</p>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                      <div class="text-xs text-zinc-400 space-y-1.5 md:text-right">
+                        <p>To‘lov usuli: <span class="text-white font-semibold">${ord.paymentMethod}</span></p>
+                        <p>Qabul qilish: <span class="text-white">${ord.address}</span></p>
+                        <p class="text-base font-extrabold text-gold-400 pt-1">Jami: ${formatUZS(ord.total)}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          ` : ''}
+
+          ${state.cabinetTab === 'profile' ? `
+            <form onsubmit="updateUserProfile(event)" class="max-w-xl p-7 rounded-3xl bg-charcoal border border-white/10 space-y-4">
+              <h3 class="text-lg font-bold text-white mb-2">Shaxsiy ma’lumotlarni tahrirlash</h3>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">To‘liq ism-familiya</label>
+                <input id="prof-name" type="text" required value="${state.currentUser.name}"
+                       class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">Telefon raqam</label>
+                <input id="prof-phone" type="tel" required value="${state.currentUser.phone}"
+                       class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">Manzil</label>
+                <input id="prof-address" type="text" value="${state.currentUser.address || ''}"
+                       class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:border-gold-500 focus:outline-none" />
+              </div>
+              <button type="submit" class="px-7 py-3.5 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold">
+                O‘zgarishlarni saqlash
+              </button>
+            </form>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       11. PAGE 6: ADMIN PANEL (BOSHQARUV PANELI)
+       ============================================================================ */
+    function openAdminCarModal(carId = null) {
+      const car = carId ? state.cars.find(c => c.id === carId) : null;
+      state.uploadedCarImages = car ? [...car.images] : [];
+
+      const html = `
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
+          <h3 class="text-lg font-bold text-white">${car ? 'Avtomobilni tahrirlash' : 'Yangi avtomobil qo‘shish'}</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveAdminCar(event, '${car ? car.id : ''}')" class="p-6 max-h-[82vh] overflow-y-auto space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Marka *</label>
+              <select id="adm-brand" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                ${['Chevrolet', 'BYD', 'Mercedes-Benz', 'BMW', 'Kia', 'Hyundai', 'Toyota', 'Lexus', 'Porsche'].map(b =>
+                  `<option value="${b}" ${car && car.brand === b ? 'selected' : ''}>${b}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Model nomi *</label>
+              <input id="adm-model" type="text" required value="${car ? car.model : ''}" placeholder="Masalan: Tracker 2 Premier"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Ishlab chiqarilgan yili *</label>
+              <input id="adm-year" type="number" required min="1995" max="2027" value="${car ? car.year : 2025}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Yurilgan masofasi (km) *</label>
+              <input id="adm-mileage" type="number" required min="0" value="${car ? car.mileage : 0}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Narxi (UZS so‘mda) *</label>
+              <input id="adm-price" type="number" required min="1000000" step="100000" value="${car ? car.price : 285000000}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Yoqilg‘i turi</label>
+              <select id="adm-fuel" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                ${['Benzin', 'Gibrid (Plug-in)', 'Elektromobil', 'Gaz-Benzin', 'Dizel'].map(f =>
+                  `<option value="${f}" ${car && car.fuel === f ? 'selected' : ''}>${f}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Dvigatel</label>
+              <input id="adm-engine" type="text" value="${car ? car.engine : '1.5L Turbo (180 ot kuchi)'}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Uzatmalar qutisi</label>
+              <input id="adm-trans" type="text" value="${car ? car.transmission : 'Avtomat (6-pog‘onali)'}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Rangi</label>
+              <input id="adm-color" type="text" value="${car ? car.color : 'Qora metallik'}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Kuzov turi</label>
+              <input id="adm-body" type="text" value="${car ? car.bodyType : 'Krossover (SUV)'}"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            </div>
+          </div>
+
+          <!-- Image Upload & URL -->
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gold-400">Avtomobil rasmlari (Fayl yuklash yoki URL)</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up text-gold-400"></i>
+                <span>Kompyuterdan rasm yuklash</span>
+                <input type="file" accept="image/*" multiple onchange="handleAdminImageFiles(event)" class="hidden" />
+              </label>
+              <div class="flex-1 flex gap-2">
+                <input id="adm-img-url" type="url" placeholder="Yoki rasm URL manzilini kiriting (https://...)"
+                       class="flex-1 px-3.5 py-2 rounded-xl bg-charcoal border border-white/15 text-xs text-white" />
+                <button type="button" onclick="addAdminImageUrl()" class="px-3.5 py-2 rounded-xl bg-gold-500 text-black text-xs font-bold">
+                  Qo‘shish
+                </button>
+              </div>
+            </div>
+            <div id="adm-img-preview" class="flex gap-2.5 overflow-x-auto pt-1">
+              ${renderAdminImagePreviews()}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Qo‘shimcha tavsif</label>
+            <textarea id="adm-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">${car ? car.description : 'Rasmiy kafolatga ega, barcha qulayliklar bilan jihozlangan avtomobil.'}</textarea>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+              <input id="adm-popular" type="checkbox" ${!car || car.popular ? 'checked' : ''} class="accent-gold-500" />
+              Mashhur avtomobillarda ko‘rsatish
+            </label>
+            <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+              <input id="adm-new" type="checkbox" ${!car || car.isNewArrival ? 'checked' : ''} class="accent-gold-500" />
+              Yangi qo‘shilganlar bo‘limida ko‘rsatish
+            </label>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3 border-t border-white/10">
+            <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-white/10 text-sm font-semibold text-white">Bekor qilish</button>
+            <button type="submit" class="px-7 py-2.5 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold">
+              ${car ? 'Saqlash' : 'Katalogga qo‘shish'}
+            </button>
+          </div>
+        </form>
+      `;
+
+      openModal(html);
+    }
+
+    function renderAdminImagePreviews() {
+      if (!state.uploadedCarImages.length) {
+        return '<span class="text-xs text-zinc-500">Hozircha rasm tanlanmagan (standart rasm qo‘yiladi)</span>';
+      }
+      return state.uploadedCarImages.map((src, idx) => `
+        <div class="relative w-20 h-14 rounded-lg overflow-hidden border border-white/15 shrink-0 group">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="state.uploadedCarImages.splice(${idx}, 1); document.getElementById('adm-img-preview').innerHTML = renderAdminImagePreviews()"
+                  class="absolute inset-0 bg-black/60 text-red-400 opacity-0 group-hover:opacity-100 flex items-center justify-center text-xs transition">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleAdminImageFiles(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          state.uploadedCarImages.push(e.target.result);
+          const container = document.getElementById('adm-img-preview');
+          if (container) container.innerHTML = renderAdminImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addAdminImageUrl() {
+      const input = document.getElementById('adm-img-url');
+      if (input && input.value.trim()) {
+        state.uploadedCarImages.push(input.value.trim());
+        input.value = '';
+        document.getElementById('adm-img-preview').innerHTML = renderAdminImagePreviews();
+      }
+    }
+
+    function saveAdminCar(e, existingId) {
+      e.preventDefault();
+      const images = state.uploadedCarImages.length > 0
+        ? state.uploadedCarImages
+        : ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85'];
+
+      const carData = {
+        id: existingId || 'car-' + Date.now(),
+        brand: document.getElementById('adm-brand').value,
+        model: document.getElementById('adm-model').value.trim(),
+        year: Number(document.getElementById('adm-year').value),
+        mileage: Number(document.getElementById('adm-mileage').value),
+        price: Number(document.getElementById('adm-price').value),
+        fuel: document.getElementById('adm-fuel').value,
+        engine: document.getElementById('adm-engine').value.trim(),
+        transmission: document.getElementById('adm-trans').value.trim(),
+        color: document.getElementById('adm-color').value.trim(),
+        bodyType: document.getElementById('adm-body').value.trim(),
+        condition: Number(document.getElementById('adm-mileage').value) === 0 ? 'Yangi (Avtosalon)' : 'Tekshirilgan',
+        badge: Number(document.getElementById('adm-mileage').value) === 0 ? 'Yangi' : 'Sotuvda',
+        popular: document.getElementById('adm-popular').checked,
+        isNewArrival: document.getElementById('adm-new').checked,
+        seller: {
+          name: 'AvtoElite Rasmiy Avtosalon',
+          city: 'Toshkent shahri',
+          phone: '+998 71 200-88-99',
+          verified: true
+        },
+        images,
+        description: document.getElementById('adm-desc').value.trim()
+      };
+
+      if (existingId) {
+        const idx = state.cars.findIndex(c => c.id === existingId);
+        if (idx > -1) state.cars[idx] = carData;
+        showToast("Avtomobil ma’lumotlari yangilandi!", "success");
+      } else {
+        state.cars.unshift(carData);
+        showToast("Yangi avtomobil katalogga qo‘shildi!", "success");
+      }
+
+      saveCars();
+      closeModal();
+      renderApp();
+    }
+
+    function deleteAdminCar(carId) {
+      state.cars = state.cars.filter(c => c.id !== carId);
+      state.cart = state.cart.filter(id => id !== carId);
+      saveCars();
+      saveCart();
+      showToast("Avtomobil katalogdan o‘chirildi", "info");
+      renderApp();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = newStatus;
+        saveOrders();
+        showToast(`Buyurtma (${orderId}) holati "${newStatus}" ga o‘zgartirildi`, "success");
+        renderApp();
+      }
+    }
+
+    function toggleUserBlock(userId) {
+      const u = state.users.find(user => user.id === userId);
+      if (u && u.role !== 'admin') {
+        u.blocked = !u.blocked;
+        saveUsers();
+        showToast(`${u.name} holati yangilandi`, "info");
+        renderApp();
+      }
+    }
+
+    function renderAdminPage() {
+      const totalRevenue = state.orders
+        .filter(o => o.status !== 'Bekor qilingan')
+        .reduce((sum, o) => sum + Number(o.total), 0);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Boshqaruv Markazi</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Admin Panel</h1>
+            </div>
+            <button onclick="openAdminCarModal()"
+                    class="px-6 py-3 rounded-xl bg-gold-gradient text-black font-bold text-sm shadow-gold flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-plus"></i>
+              <span>Yangi mashina qo‘shish</span>
+            </button>
+          </div>
+
+          <!-- KPI Stats Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+              <span class="text-xs text-zinc-400">Katalogdagi mashinalar</span>
+              <div class="text-2xl font-extrabold text-white mt-1">${state.cars.length} ta</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+              <span class="text-xs text-zinc-400">Jami buyurtmalar</span>
+              <div class="text-2xl font-extrabold text-gold-400 mt-1">${state.orders.length} ta</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+              <span class="text-xs text-zinc-400">Umumiy savdo hajmi</span>
+              <div class="text-xl font-extrabold text-emerald-400 mt-1">${formatUZS(totalRevenue)}</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+              <span class="text-xs text-zinc-400">Foydalanuvchilar</span>
+              <div class="text-2xl font-extrabold text-white mt-1">${state.users.length} nafar</div>
+            </div>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4 mb-6">
+            <button onclick="state.adminTab='cars'; renderApp()"
+                    class="px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.adminTab === 'cars' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-car mr-1.5"></i> Mashinalar (${state.cars.length})
+            </button>
+            <button onclick="state.adminTab='orders'; renderApp()"
+                    class="px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.adminTab === 'orders' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-cart-flatbed mr-1.5"></i> Buyurtmalar (${state.orders.length})
+            </button>
+            <button onclick="state.adminTab='users'; renderApp()"
+                    class="px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.adminTab === 'users' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-users mr-1.5"></i> Foydalanuvchilar (${state.users.length})
+            </button>
+            <button onclick="state.adminTab='api'; renderApp()"
+                    class="px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.adminTab === 'api' ? 'bg-gold-500 text-black font-bold' : 'bg-charcoal text-zinc-300 hover:text-white'}">
+              <i class="fa-solid fa-code mr-1.5"></i> To‘lov API Integratsiya Talablari
+            </button>
+          </div>
+
+          <!-- Tab 1: Cars Management -->
+          ${state.adminTab === 'cars' ? `
+            <div class="overflow-x-auto rounded-2xl bg-charcoal border border-white/10">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-xs uppercase tracking-wider text-zinc-400 bg-obsidian">
+                    <th class="py-3.5 px-4">Avtomobil</th>
+                    <th class="py-3.5 px-4">Yili / Masofa</th>
+                    <th class="py-3.5 px-4">Yoqilg‘i</th>
+                    <th class="py-3.5 px-4">Narxi (UZS)</th>
+                    <th class="py-3.5 px-4 text-right">Amallar</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 text-sm">
+                  ${state.cars.map(car => `
+                    <tr class="hover:bg-white/[0.02]">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <img src="${car.images[0]}" class="w-16 h-11 rounded-lg object-cover border border-white/10" />
+                          <div>
+                            <p class="font-bold text-white">${car.brand} ${car.model}</p>
+                            <span class="text-xs text-zinc-500">${car.color}</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4 text-zinc-300">${car.year} • ${formatNumber(car.mileage)} km</td>
+                      <td class="py-3.5 px-4 text-zinc-300">${car.fuel}</td>
+                      <td class="py-3.5 px-4 font-bold text-gold-400">${formatUZS(car.price)}</td>
+                      <td class="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
+                        <button onclick="openAdminCarModal('${car.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
+                          <i class="fa-solid fa-pen"></i> Tahrirlash
+                        </button>
+                        <button onclick="deleteAdminCar('${car.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-400">
+                          <i class="fa-solid fa-trash"></i> O‘chirish
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- Tab 2: Orders Management -->
+          ${state.adminTab === 'orders' ? `
+            <div class="space-y-4">
+              ${state.orders.map(ord => `
+                <div class="p-5 rounded-2xl bg-charcoal border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono font-bold text-gold-400">${ord.id}</span>
+                      <span class="text-xs text-zinc-400">${ord.createdAt}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getOrderStatusBadge(ord.status)}">${ord.status}</span>
+                    </div>
+                    <p class="text-sm font-bold text-white">${ord.customerName} <span class="text-zinc-400 font-normal">(${ord.phone})</span></p>
+                    <p class="text-xs text-zinc-400">
+                      Mashinalar: <span class="text-zinc-200">${ord.items.map(i => `${i.brand} ${i.model}`).join(', ')}</span> • To‘lov: <span class="text-gold-400">${ord.paymentMethod}</span>
+                    </p>
+                    <p class="text-xs text-zinc-500">Manzil: ${ord.address}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3">
+                    <div class="text-right mr-2">
+                      <span class="text-[11px] text-zinc-500 block">Jami summa</span>
+                      <span class="text-base font-extrabold text-white">${formatUZS(ord.total)}</span>
+                    </div>
+                    <select onchange="updateOrderStatus('${ord.id}', this.value)"
+                            class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-semibold text-white focus:border-gold-500 focus:outline-none">
+                      ${['Kutilmoqda', 'Tasdiqlangan', 'Yetkazilmoqda', 'Yakunlangan', 'Bekor qilingan'].map(st =>
+                        `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Tab 3: Users Management -->
+          ${state.adminTab === 'users' ? `
+            <div class="overflow-x-auto rounded-2xl bg-charcoal border border-white/10">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-xs uppercase tracking-wider text-zinc-400 bg-obsidian">
+                    <th class="py-3.5 px-4">Foydalanuvchi</th>
+                    <th class="py-3.5 px-4">Telefon</th>
+                    <th class="py-3.5 px-4">Rol</th>
+                    <th class="py-3.5 px-4">Holati</th>
+                    <th class="py-3.5 px-4 text-right">Boshqaruv</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 text-sm">
+                  ${state.users.map(u => `
+                    <tr>
+                      <td class="py-3.5 px-4">
+                        <p class="font-bold text-white">${u.name}</p>
+                        <p class="text-xs text-zinc-400">${u.email}</p>
+                      </td>
+                      <td class="py-3.5 px-4 text-zinc-300">${u.phone}</td>
+                      <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-bold ${u.role === 'admin' ? 'bg-gold-500 text-black' : 'bg-white/10 text-zinc-300'}">
+                          ${u.role.toUpperCase()}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span class="text-xs font-semibold ${u.blocked ? 'text-red-400' : 'text-emerald-400'}">
+                          ${u.blocked ? 'Bloklangan' : 'Faol'}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        ${u.role !== 'admin' ? `
+                          <button onclick="toggleUserBlock('${u.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">
+                            ${u.blocked ? 'Faollashtirish' : 'Bloklash'}
+                          </button>
+                        ` : '<span class="text-xs text-zinc-500">Asosiy Admin</span>'}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- Tab 4: Payment & Order API Integration Requirements -->
+          ${state.adminTab === 'api' ? `
+            <div class="p-6 sm:p-8 rounded-3xl bg-charcoal border border-gold-500/25 space-y-6">
+              <div>
+                <h2 class="text-xl font-bold text-white">Real To‘lov va Buyurtma API Integratsiya Talablari</h2>
+                <p class="text-sm text-zinc-400 mt-1">Production muhitida Click, Payme va Uzum Bank orqali real UZS tranzaksiyalarni qabul qilish uchun texnik arxitektura.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-5 rounded-2xl bg-obsidian border border-[#00CCCC]/30 space-y-2">
+                  <span class="text-sm font-extrabold text-[#00E5E5]">1. Payme Business API (JSON-RPC 2.0)</span>
+                  <p class="text-xs text-zinc-400">Kerakli metodlar: <code class="text-zinc-200">CheckPerformTransaction</code>, <code class="text-zinc-200">CreateTransaction</code>, <code class="text-zinc-200">PerformTransaction</code>, <code class="text-zinc-200">CancelTransaction</code>.</p>
+                  <p class="text-xs text-zinc-500">Talablar: Merchant ID, Secret Key va HTTPS Webhook URL.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-obsidian border border-[#0073FF]/30 space-y-2">
+                  <span class="text-sm font-extrabold text-[#4DA3FF]">2. CLICK Shop API (REST / POST)</span>
+                  <p class="text-xs text-zinc-400">Kerakli endpointlar: <code class="text-zinc-200">/api/click/prepare</code> va <code class="text-zinc-200">/api/click/complete</code> (MD5 sign_string tekshiruvi bilan).</p>
+                  <p class="text-xs text-zinc-500">Talablar: Service ID, Merchant ID, Secret Key.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-obsidian border border-[#7000FF]/30 space-y-2">
+                  <span class="text-sm font-extrabold text-[#B366FF]">3. Uzum Bank Checkout API</span>
+                  <p class="text-xs text-zinc-400">Kerakli metodlar: <code class="text-zinc-200">/check</code>, <code class="text-zinc-200">/create</code>, <code class="text-zinc-200">/confirm</code>, <code class="text-zinc-200">/reverse</code>.</p>
+                  <p class="text-xs text-zinc-500">Talablar: Basic Auth token va Soliq.uz OFD fiskal chek integratsiyasi.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-400 block mb-2">Namuna Webhook Payload (POST /api/orders/webhook)</span>
+                <pre class="text-xs text-zinc-300 overflow-x-auto font-mono leading-relaxed">{
+  "order_id": "ORD-84920",
+  "provider": "Payme | Click | UzumBank",
+  "amount_uzs": 388000000,
+  "currency": "UZS",
+  "status": "PAID",
+  "fiscal_receipt_url": "https://ofd.soliq.uz/check?id=99827162"
+}</pre>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       12. MAIN RENDER LOOP & INITIALIZATION
+       ============================================================================ */
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      switch (state.route) {
+        case 'home':
+          root.innerHTML = renderHomePage();
+          break;
+        case 'catalog':
+          root.innerHTML = renderCatalogPage();
+          break;
+        case 'cart':
+          root.innerHTML = renderCartPage();
+          break;
+        case 'checkout':
+          root.innerHTML = renderCheckoutPage();
+          break;
+        case 'cabinet':
+          root.innerHTML = renderCabinetPage();
+          break;
+        case 'admin':
+          root.innerHTML = renderAdminPage();
+          break;
+        default:
+          root.innerHTML = renderHomePage();
+      }
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      updateHeaderBadges();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
